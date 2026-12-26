@@ -94,6 +94,7 @@ class McmodPluginTest extends Specification {
         then:
         project.tasks.findByName('releaseModrinth') == null
         project.tasks.findByName('releaseCurseForge') == null
+        project.tasks.findByName('releaseAll') == null
     }
 
     def "release tasks are registered when enabled"() {
@@ -115,6 +116,33 @@ class McmodPluginTest extends Specification {
         then:
         project.tasks.findByName('releaseModrinth') != null
         project.tasks.findByName('releaseCurseForge') != null
+    }
+
+    def "releaseAll depends only on the enabled release tasks"() {
+        given:
+        Project project = ProjectBuilder.builder().build()
+        project.ext.set('supported_mc_versions', '1.20.1')
+
+        when:
+        project.plugins.apply('com.github.ksoichiro.mcmod')
+        def ext = project.extensions.getByType(McmodExtension)
+        ext.releaseModrinth.enabled = modrinth
+        ext.releaseCurseForge.enabled = curseForge
+        project.evaluate()
+
+        then:
+        dependencyNames(project, 'releaseAll') == expected as Set
+
+        where:
+        modrinth | curseForge | expected
+        true     | true       | ['releaseModrinth', 'releaseCurseForge']
+        true     | false      | ['releaseModrinth']
+        false    | true       | ['releaseCurseForge']
+    }
+
+    private static Set<String> dependencyNames(Project project, String taskName) {
+        def task = project.tasks.getByName(taskName)
+        task.taskDependencies.getDependencies(task)*.name as Set
     }
 
     def "extension values fall back to gradle.properties"() {

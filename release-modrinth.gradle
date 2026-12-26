@@ -3,6 +3,11 @@ import groovy.json.JsonOutput
 
 apply from: "${buildscript.sourceFile.parentFile}/changelog-utils.gradle"
 apply from: "${buildscript.sourceFile.parentFile}/version-utils.gradle"
+apply from: "${buildscript.sourceFile.parentFile}/release-all.gradle"
+
+tasks.named('releaseAll') {
+    dependsOn 'releaseModrinth'
+}
 
 tasks.register('releaseModrinth') {
     group = (project.findProperty('release_project_name') ?: project.name).toString().toLowerCase() + ' release'

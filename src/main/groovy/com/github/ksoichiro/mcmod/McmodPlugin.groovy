@@ -24,6 +24,9 @@ class McmodPlugin implements Plugin<Project> {
             if (ext.releaseCurseForge.enabled) {
                 ReleaseCurseForgeTasks.register(project, ext)
             }
+            if (ext.releaseModrinth.enabled || ext.releaseCurseForge.enabled) {
+                ReleaseAllTasks.register(project, ext)
+            }
             if (ext.prodRun.enabled) {
                 ProdRunTasks.register(project, ext)
             }
