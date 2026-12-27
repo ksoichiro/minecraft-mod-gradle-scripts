@@ -1,0 +1,8 @@
+// Applied by each release-*.gradle script, so releaseAll exists whichever of them a
+// project applies. The guard is needed because it is applied once per release script.
+if (!tasks.names.contains('releaseAll')) {
+    tasks.register('releaseAll') {
+        group = (project.findProperty('release_project_name') ?: project.name).toString().toLowerCase() + ' release'
+        description = 'Release JARs to all configured platforms'
+    }
+}

@@ -14,6 +14,7 @@ Reusable Gradle scripts for multi-version Minecraft mod development with Archite
 | `version-utils.gradle` | Shared version-aware JAR ordering helper (used by release scripts) |
 | `release-modrinth.gradle` | Release JARs to Modrinth |
 | `release-curseforge.gradle` | Release JARs to CurseForge |
+| `release-all.gradle` | `releaseAll` task (applied automatically by the release scripts) |
 | `convert_nbt_1_21_to_1_20.py` | NBT structure converter from 1.21.1 to 1.20.1 format (see [README_NBT_CONVERSION.md](README_NBT_CONVERSION.md)) |
 
 ## Integration
@@ -278,6 +279,15 @@ suffix (`-beta`, `-rc`, `-pre`, ...) → beta, no suffix → release.
 ### release-curseforge.gradle
 
 - `releaseCurseForge` - Release all JARs in `build/release/` to CurseForge (or `-Pjar=filename.jar` for a single JAR)
+
+### release-all.gradle
+
+- `releaseAll` - Run `releaseModrinth` and `releaseCurseForge`, whichever are configured
+
+This script is applied by `release-modrinth.gradle` and `release-curseforge.gradle`,
+so there is no need to apply it yourself. If your `build.gradle` already registers
+its own `releaseAll` task, remove it when updating the submodule. Otherwise the
+build fails with a duplicate task error.
 
 ## Caveats
 
