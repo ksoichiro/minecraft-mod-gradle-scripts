@@ -105,3 +105,14 @@ ext.releaseChannel = { String modVersion ->
     if (pre.isEmpty()) return 'release'
     pre.toLowerCase().startsWith('alpha') ? 'alpha' : 'beta'
 }
+
+// Finds the CurseForge version type ID for a Minecraft version, or null. Tries the exact
+// version first (e.g. "Minecraft 26.1"), then the major (e.g. "Minecraft 1.21"). CurseForge
+// sometimes registers newer types without the "Minecraft " prefix (e.g. "26.2"), so the same
+// two names are tried without it last.
+ext.findMinecraftVersionTypeId = { List versionTypes, String gameVersion ->
+    def major = gameVersion.substring(0, gameVersion.lastIndexOf('.'))
+    ["Minecraft ${gameVersion}", "Minecraft ${major}", gameVersion, major].findResult { name ->
+        versionTypes.find { it.name == name.toString() }?.id
+    }
+}
